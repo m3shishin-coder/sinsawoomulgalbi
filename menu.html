@@ -83,6 +83,8 @@ body{margin:0;background:#1C1714;overflow-x:clip}
 .ssw-page .disc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .ssw-page .disc .acts .pri{background:var(--hanji);color:var(--ink)}
 .ssw-page .disc .acts a:not(.pri){box-shadow:inset 0 0 0 1px rgba(250,246,238,.75)}
+@media(max-width:899px){.ssw-page .disc .acts{gap:6px}.ssw-page .disc .acts .btn{min-height:44px;padding:0 14px;font-size:14px}}
+@media(max-width:400px){.ssw-page .disc .acts .lg{display:none}}
 .ssw-page .disc .rows{margin-top:14px;border-top:1px solid rgba(250,246,238,.5)}
 .ssw-page .disc .rows>div{display:grid;grid-template-columns:5.6em minmax(0,1fr);column-gap:10px;padding:8px 0;border-bottom:1px solid rgba(250,246,238,.28);font-size:15px}
 .ssw-page .disc .rows dt{font:700 15px/1.6 var(--serif)}
