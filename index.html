@@ -49,6 +49,14 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
 .ssw-page .gate .half::after{content:"";position:absolute;inset:0;background:rgba(28,23,20,.28)}
 .ssw-page .gate .disc{position:absolute;z-index:2;transition:transform .3s ease-in,background-color .2s;--d:min(90vw,46vh);width:var(--d);aspect-ratio:1;border-radius:50%;background:rgba(250,246,238,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:var(--hanji);text-decoration:none;display:flex;flex-direction:column;justify-content:center}
 .ssw-page .gate .disc:hover{background:rgba(250,246,238,.3)}
+/* 마우스를 올리면 반원이 커지고, 빼면 원래 크기로 (.3초) */
+.ssw-page .gate .disc{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.ssw-page .gate .disc small svg{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (pointer:fine){
+ .ssw-page .gate .disc:hover,.ssw-page .gate .disc:focus-visible{z-index:3;transform:translateY(-50%) scale(1.32);background:rgba(250,246,238,.32)}
+ .ssw-page .gate .disc:hover small svg,.ssw-page .gate .disc:focus-visible small svg{transform:translateX(4px)}
+}
+.ssw-page .gate.open .disc{transition-timing-function:ease-in}
 .ssw-page .gate .l{left:calc(var(--d) / -2);top:30%;transform:translateY(-50%);padding-left:calc(var(--d) * .56)}
 .ssw-page .gate .r{right:calc(var(--d) / -2);top:72%;transform:translateY(-50%);padding-left:calc(var(--d) * .075)}
 .ssw-page .gate .disc b{font:800 max(19px,calc(var(--d) * .058))/1.2 var(--serif);letter-spacing:-.02em;white-space:nowrap;text-shadow:0 1px 12px rgba(28,23,20,.35)}
@@ -72,7 +80,7 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
   <!-- VIDEO 인트로: 넓은 화면은 가로 영상(media/intro-wide.mp4), 세로 화면은 세로 영상(media/intro.mp4)을 스크립트가 골라 재생. 소리 없음, 반복 재생 -->
   <div class="half a"><video id="gate-video" muted autoplay loop playsinline preload="auto" data-wide="media/intro-wide.mp4" data-wide-poster="media/intro-wide-poster.jpg" data-tall="media/intro.mp4" data-tall-poster="media/intro-poster.jpg"></video></div>
   <a class="disc l" href="brand.html"><b>브랜드 소개</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
-  <a class="disc r" href="https://sinsawoomulgalbi.imweb.me/menu" target="_blank" rel="noopener"><b>메뉴/매장정보</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
+  <a class="disc r" href="menu.html"><b>메뉴/매장정보</b><small>바로가기 <svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></small></a>
   <div class="bar"><span class="mark">신사우물갈비</span><button class="skip" type="button" id="skip">홈페이지로 바로가기</button></div>
 </div>
 <noscript><style>.ssw-page .gate{display:none!important}html.gate-open{overflow:auto}</style></noscript>
@@ -93,7 +101,7 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
 <header class="top" id="top-bar">
   <div class="wrap">
     <a class="logo" href="#top">신사우물갈비</a>
-    <nav aria-label="주 메뉴"><a href="brand.html">브랜드소개</a><a href="#dish">산더미물갈비</a><a href="https://sinsawoomulgalbi.imweb.me/menu" target="_blank" rel="noopener">차림표</a><a href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">매장</a><a href="#story">이야기</a><a href="#visit">오시는 길</a></nav>
+    <nav aria-label="주 메뉴"><a href="brand.html">브랜드소개</a><a href="#dish">산더미물갈비</a><a href="menu.html">차림표</a><a href="store.html">매장</a><a href="#story">이야기</a><a href="#visit">오시는 길</a></nav>
     <a class="mlink" href="brand.html">브랜드소개</a>
     <a class="btn call" href="tel:041-567-5958">041-567-5958</a>
   </div>
@@ -227,7 +235,7 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
           <dl>
             <dt>목심샤브</dt><dd>1인 200g</dd>
             <dt>소갈비</dt><dd>2인 기준 1대</dd>
-            <dt>볶음밥</dt><dd>2인부터</dd>
+            <dt>볶음밥</dt><dd>3,000원 (2인분부터)</dd>
           </dl>
         </div>
       </div>
@@ -245,7 +253,7 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
         <div class="more">
           <b>추가 메뉴와 주류</b>
           <p>갈비 추가, 샤브 추가, 사리, 주류 가격은 전체 메뉴에서 보실 수 있습니다.</p>
-          <a class="btn" href="https://sinsawoomulgalbi.imweb.me/menu" target="_blank" rel="noopener">메뉴 전체 보기</a>
+          <a class="btn" href="menu.html">메뉴 전체 보기</a>
         </div>
       </div>
     </div>
@@ -280,20 +288,20 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
         <h3>불당본점</h3>
         <p class="addr">천안 서북구 불당25로 182</p>
         <p class="info">매일 11:30~23:00 (라스트오더 22:00)<br>네이버 예약 11:30~21:30</p>
-        <div class="acts"><a class="btn" href="tel:041-567-5958">041-567-5958</a><a class="btn" href="https://map.naver.com/p/search/천안%20서북구%20불당25로%20182" target="_blank" rel="noopener">길찾기</a><a class="btn" href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">매장 안내</a></div>
+        <div class="acts"><a class="btn" href="tel:041-567-5958">041-567-5958</a><a class="btn" href="https://map.naver.com/p/search/천안%20서북구%20불당25로%20182" target="_blank" rel="noopener">길찾기</a><a class="btn" href="store.html">매장 안내</a></div>
       </article>
       <article>
         <h3>배방직영점</h3>
         <p class="addr">아산 배방읍 배방로13번길 19-8</p>
         <p class="info">11:30~23:00<br>화요일 휴무</p>
-        <div class="acts"><a class="btn" href="tel:041-549-5957">041-549-5957</a><a class="btn" href="https://map.naver.com/p/search/아산%20배방읍%20배방로13번길%2019-8" target="_blank" rel="noopener">길찾기</a><a class="btn" href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">매장 안내</a></div>
+        <div class="acts"><a class="btn" href="tel:041-549-5957">041-549-5957</a><a class="btn" href="https://map.naver.com/p/search/아산%20배방읍%20배방로13번길%2019-8" target="_blank" rel="noopener">길찾기</a><a class="btn" href="store.html">매장 안내</a></div>
       </article>
       <article>
         <h3>신부점</h3>
         <p class="addr">천안 동남구 터미널7길 13</p>
         <!-- TODO 신부점: 전화번호·영업시간 확정되면 채우기 -->
         <!-- <p class="info">영업시간</p> -->
-        <div class="acts"><a class="btn" href="https://map.naver.com/p/search/천안%20동남구%20터미널7길%2013" target="_blank" rel="noopener">길찾기</a><a class="btn" href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">매장 안내</a></div>
+        <div class="acts"><a class="btn" href="https://map.naver.com/p/search/천안%20동남구%20터미널7길%2013" target="_blank" rel="noopener">길찾기</a><a class="btn" href="store.html">매장 안내</a></div>
       </article>
     </div>
   </div>
@@ -323,7 +331,7 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
         <p>지금은 불당, 배방, 신부 세 곳에서 손님을 맞습니다.</p>
         <p>천안에 오면 꼭 먹고 가는 음식이 되는 것, 그게 목표입니다.</p>
       </div>
-      <p class="sign">신사우물갈비 대표 신영호</p>
+      <p class="sign">신사우물갈비 신영호</p>
     </div>
   </div>
 </section>
@@ -367,9 +375,9 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
     <div class="txt">
       <h2>오시는 길</h2>
       <table>
-        <tr><th><a href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">불당본점</a></th><td>천안 서북구 불당25로 182</td></tr>
-        <tr><th><a href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">배방직영점</a></th><td>아산 배방읍 배방로13번길 19-8</td></tr>
-        <tr><th><a href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">신부점</a></th><td>천안 동남구 터미널7길 13</td></tr>
+        <tr><th><a href="store.html">불당본점</a></th><td>천안 서북구 불당25로 182</td></tr>
+        <tr><th><a href="store.html">배방직영점</a></th><td>아산 배방읍 배방로13번길 19-8</td></tr>
+        <tr><th><a href="store.html">신부점</a></th><td>천안 동남구 터미널7길 13</td></tr>
         <tr><th>포장</th><td>가능합니다. 배달은 하지 않습니다.</td></tr>
       </table>
     </div>
@@ -378,15 +386,14 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
 <footer class="foot">
   <div class="wrap">
     <p class="logo">신사우물갈비</p>
-    <!-- TODO 사업자 정보: 확정 값으로 채우기 -->
     <dl>
       <dt>상호</dt><dd>신사우물갈비</dd>
-      <dt>대표</dt><dd>신영호</dd>
-      <dt>사업자등록번호</dt><dd>입력 예정</dd>
-      <dt>사업장 주소</dt><dd>입력 예정</dd>
+      <dt>대표</dt><dd>김건아</dd>
+      <dt>사업자등록번호</dt><dd>782-18-01047</dd>
+      <dt>사업장 주소</dt><dd>충남 천안시 서북구 불당25로 182, 101·102호</dd>
       <dt>대표 전화</dt><dd><a href="tel:041-567-5958">041-567-5958</a></dd>
     </dl>
-    <nav class="links" aria-label="바닥 메뉴"><a href="index.html">홈</a><a href="brand.html">브랜드소개</a><a href="https://sinsawoomulgalbi.imweb.me/menu" target="_blank" rel="noopener">메뉴</a><a href="https://sinsawoomulgalbi.imweb.me/store" target="_blank" rel="noopener">매장</a></nav>
+    <nav class="links" aria-label="바닥 메뉴"><a href="index.html">홈</a><a href="brand.html">브랜드소개</a><a href="menu.html">메뉴</a><a href="store.html">매장</a></nav>
     <p class="copy">© 신사우물갈비 / sinsawoomulgalbi.com</p>
   </div>
 </footer>
@@ -411,11 +418,10 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
   const html = document.documentElement, gate = document.getElementById('gate');
   const bar = document.getElementById('top-bar'), dock = document.getElementById('dock'), hero = document.getElementById('top');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  try { seen = sessionStorage.getItem('ssw-gate') === '1'; } catch (e) {}
+  /* 홈에 들어올 때마다 인트로를 보여 줌. 다른 페이지에서 #dish·#visit 같은 위치로 들어온 경우만 건너뜀 */
+  const seen = location.hash.length > 1;
   const done = () => { gate.classList.add('gone'); html.classList.remove('gate-open'); if (typeof stopVids === 'function') stopVids(); };
   const close = (instant, target) => {
-    try { sessionStorage.setItem('ssw-gate', '1'); } catch (e) {}
     const after = () => { done(); if (target) { const el = document.querySelector(target); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } };
     if (instant || reduce) return after();
     gate.classList.add('open');
@@ -431,8 +437,6 @@ body{margin:0;background:#FAF6EE;overflow-x:clip}
   gate.querySelectorAll('.disc').forEach(a => a.addEventListener('click', e => {
     const h = a.getAttribute('href');
     if (h.charAt(0) === '#') { e.preventDefault(); close(false, h); return; }
-    try { sessionStorage.setItem('ssw-gate', '1'); } catch (err) {}
-    if (a.target === '_blank') close(true); /* 새 탭으로 아임웹을 열고, 이 탭은 홈으로 */
   }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !gate.classList.contains('gone')) close(true); });
   const onScroll = () => {
