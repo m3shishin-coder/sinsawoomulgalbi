@@ -355,12 +355,20 @@ body{margin:0;background:#1C1714;overflow-x:clip}
 .ssw-page .dock.on{transform:none}
 .ssw-page .dock a{min-height:58px;border-radius:0;color:var(--hanji);font-size:16px}
 .ssw-page .dock a+a{background:var(--hanji);color:var(--ink)}
+.ssw-page .dock .rsv-b{background:var(--hanji);color:var(--ink);border:0;font:inherit;font-size:16px;min-height:58px;border-radius:0;cursor:pointer}
+.ssw-page .dock .rsv{position:absolute;left:0;right:0;bottom:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 10px;background:var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.25)}
+.ssw-page .dock .rsv p{grid-column:1/-1;margin:0 0 2px;color:var(--hanji);font-size:14px;opacity:.85}
+.ssw-page .dock .rsv[hidden]{display:none}
+.ssw-page .dock .rsv a,.ssw-page .pick .opts a{min-height:56px;padding:6px 4px;border-radius:4px;background:var(--hanji);color:var(--ink);font-size:15px;font-weight:700;flex-direction:column;gap:2px;line-height:1.2;text-align:center}
+.ssw-page .dock .rsv small,.ssw-page .pick .opts small{font-size:12px;font-weight:500;opacity:.75}
 @media(min-width:900px){.ssw-page .dock{display:none}}
 </style>
 <nav class="dock" id="dock" aria-label="빠른 연결">
   <a class="btn" href="tel:041-567-5958">전화하기</a>
-  <a class="btn" href="https://m.booking.naver.com/booking/6/bizes/1440086" target="_blank" rel="noopener">네이버 예약</a>
+  <button class="btn rsv-b" type="button" aria-expanded="false" aria-controls="rsv">네이버 예약</button>
+  <div class="rsv" id="rsv" hidden><p>예약할 매장을 고르세요</p><a class="btn" href="https://m.booking.naver.com/booking/6/bizes/1440086" target="_blank" rel="noopener">불당본점<small>네이버 예약</small></a><a class="btn" href="https://m.booking.naver.com/booking/6/bizes/1245408" target="_blank" rel="noopener">배방직영점<small>네이버 예약</small></a><a class="btn" href="tel:041-414-5957">신부점<small>전화 예약</small></a></div>
 </nav>
+<script>{const b=document.querySelector('.dock .rsv-b'),m=document.getElementById('rsv');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>set(m.hidden));document.addEventListener('click',e=>{if(!e.target.closest('.dock'))set(false)})}</script>
 
 </div>
 <script>
