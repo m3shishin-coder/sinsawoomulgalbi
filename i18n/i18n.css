@@ -1,0 +1,31 @@
+/* 언어 선택 (신사우물갈비) */
+.ssw-page .flag{width:22px;height:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none;display:block}
+.ssw-page .langsel{position:relative;flex:none}
+.ssw-page .langsel .lbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1px currentColor;color:inherit;font:600 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.ssw-page .langsel .gl{width:18px;height:18px}.ssw-page .langsel .car{width:10px;height:6px}
+.ssw-page .lmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:190px;margin:0;padding:6px;list-style:none;background:var(--hanji);border:1px solid var(--line);box-shadow:0 10px 30px rgba(28,23,20,.18)}
+.ssw-page .lmenu button,.ssw-page .langbar button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font:500 15px/1 "Segoe UI",var(--sans);cursor:pointer;text-align:left}
+.ssw-page .lmenu button:hover,.ssw-page .lmenu button[aria-pressed=true]{background:#F1E9DC;color:var(--seal)}
+.ssw-page .lmenu button:focus-visible,.ssw-page .langbar button:focus-visible,.ssw-page .langsel .lbtn:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.ssw-page .top .langsel{margin-left:auto}
+.ssw-page .top .logo{margin-right:0}
+@media(max-width:899px){.ssw-page .langsel .lbtn{padding:0 10px;font-size:13px;gap:5px}.ssw-page .langsel .car{display:none}}
+@media(max-width:380px){.ssw-page .langsel .lab{display:none}}
+.ssw-page .gate .langbar{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:calc(100% - 20px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;padding:6px 8px;background:rgba(250,246,238,.94);box-shadow:0 4px 16px rgba(0,0,0,.25);color:var(--ink)}
+.ssw-page .gate .langbar .gl{width:20px;height:20px;flex:none;margin-left:4px}
+.ssw-page .gate .langbar ul{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0;padding:0;list-style:none}
+.ssw-page .gate .langbar button{width:auto;min-height:40px;padding:0 10px;gap:6px;font-size:13px}
+.ssw-page .gate .langbar button[aria-pressed=true]{background:var(--ink);color:var(--hanji)}
+@media(max-width:520px){.ssw-page .gate .langbar{padding:4px 6px}.ssw-page .gate .langbar .gl{display:none}.ssw-page .gate .langbar button{padding:0 8px;gap:5px;font-size:12px;min-height:34px}.ssw-page .gate .langbar .flag{width:18px}}
+html[data-lang=zh] .ssw-page *,html[data-lang=ja] .ssw-page *{word-break:normal!important;line-break:strict}
+html[data-lang=vi] .ssw-page{--serif:"Noto Serif",Georgia,"Times New Roman",serif;--sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[data-lang=en] .ssw-page{--serif:Georgia,"Noto Serif KR",serif}
+html[data-lang=zh] .ssw-page{--serif:"Noto Serif SC","Songti SC","SimSun","Noto Serif KR",serif}
+html[data-lang=ja] .ssw-page{--serif:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN","Noto Serif KR",serif}
+html[data-lang] .ssw-page .gate .disc b{white-space:normal}
+@media(max-width:599px){html[data-lang]:not([data-lang=ko]) .ssw-page .langsel .lab{display:none}
+html[data-lang]:not([data-lang=ko]) .ssw-page .top .logo,html[data-lang]:not([data-lang=ko]) .ssw-page .top .mlink{white-space:nowrap;font-size:14px}
+html[data-lang=vi] .ssw-page .top .logo,html[data-lang=en] .ssw-page .top .logo{font-size:13px}}
+@media(max-width:520px){.ssw-page .gate .langbar ul{flex-wrap:nowrap}.ssw-page .gate .langbar button{padding:0 6px;gap:4px;font-size:11.5px;white-space:nowrap}.ssw-page .gate .langbar .flag{width:16px}}
+@media(max-width:599px){.ssw-page .top .logo{white-space:nowrap}.ssw-page .top .wrap{gap:10px}}
+@media(max-width:400px){html:not([data-lang]) .ssw-page .top .logo,html[data-lang=ko] .ssw-page .top .logo{font-size:17px}}
