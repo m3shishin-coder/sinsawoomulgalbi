@@ -111,13 +111,13 @@ body{margin:0;background:#1C1714;overflow-x:clip}
 @media(max-width:899px){
  .ssw-page .disc.mini .hint{display:inline-flex}
  /* 접힌 원: 오른쪽 아래에 작게 → 음식 사진이 먼저 보이게 */
- .ssw-page .disc.mini:not(.open){--d:min(70vw,420px);position:absolute;margin:0;right:12px;bottom:76px;width:var(--d);aspect-ratio:1;justify-content:center;padding:0 calc(var(--d) * .15)}
- .ssw-page .disc.mini:not(.open)::before{left:0;width:100%;translate:none}
- .ssw-page .disc.mini:not(.open) .eyebrow{font-size:12px}
- .ssw-page .disc.mini:not(.open) h2{font-size:clamp(20px,5.8vw,26px);margin-top:4px}
- .ssw-page .disc.mini:not(.open) .price{font-size:clamp(24px,7vw,32px);margin-top:4px}
- .ssw-page .disc.mini:not(.open) .price small{font-size:12px}
- .ssw-page .disc.mini:not(.open) .hint{min-height:40px;font-size:13px;margin-top:2px}
+ .ssw-page .disc.mini:not(.open){--d:min(56vw,300px);position:absolute;margin:0;right:8px;bottom:70px;width:var(--d);aspect-ratio:1;justify-content:center;padding:0 calc(var(--d) * .14)}
+ .ssw-page .disc.mini:not(.open)::before{left:0;width:100%;translate:none;background:rgba(28,23,20,.58)}
+ .ssw-page .disc.mini:not(.open) .eyebrow{font-size:11px;letter-spacing:0}
+ .ssw-page .disc.mini:not(.open) h2{font-size:clamp(17px,4.8vw,21px);margin-top:2px}
+ .ssw-page .disc.mini:not(.open) .price{font-size:clamp(20px,6vw,25px);margin-top:2px}
+ .ssw-page .disc.mini:not(.open) .price small{font-size:11px;margin-left:2px}
+ .ssw-page .disc.mini:not(.open) .hint{min-height:36px;font-size:12px;margin-top:0}
  .ssw-page .disc.mini:not(.open) .more{grid-template-rows:0fr;opacity:0}
  /* 펼친 원: 아래에서 크게 올라오며 설명 표시 */
  .ssw-page .disc.mini.open{--d:170vw;padding-top:calc(var(--d) * .1)}
